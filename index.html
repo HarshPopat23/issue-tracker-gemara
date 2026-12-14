@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Independent community tool to find related issues and pull requests across gemaraproj before opening a new one."
+    />
+    <title>Gemara Issue Check</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link visually-hidden" href="#issueInput">Skip to search form</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <div class="brand">
+          <svg
+            class="brand-mark"
+            width="28"
+            height="28"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M11 7.5C9 7.5 8.2 8.4 8.2 10.4v3c0 1.2-.6 2-1.7 2.6 1.1.6 1.7 1.4 1.7 2.6v3c0 2 .8 2.9 2.8 2.9"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M21 7.5c2 0 2.8.9 2.8 2.9v3c0 1.2.6 2 1.7 2.6-1.1.6-1.7 1.4-1.7 2.6v3c0 2-.8 2.9-2.8 2.9"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="16" cy="12.5" r="2" fill="currentColor" />
+            <circle cx="16" cy="19.5" r="2" fill="currentColor" opacity="0.7" />
+          </svg>
+          <div class="brand-text">
+            <h1>Gemara Issue Check</h1>
+            <p class="subtitle">Find related issues and pull requests before opening a new one.</p>
+          </div>
+        </div>
+
+        <div class="picker-wrap">
+          <span class="picker-label" id="scopeLabel">Repository scope</span>
+          <div class="picker" id="repoPicker">
+            <button
+              type="button"
+              id="repoPickerTrigger"
+              class="picker-trigger"
+              aria-labelledby="scopeLabel repoPickerTrigger"
+              aria-expanded="false"
+              aria-controls="repoPickerPanel"
+            >
+              <span class="picker-value mono" id="repoPickerValue">gemaraproj/gemara</span>
+              <span class="picker-chevron" aria-hidden="true">▾</span>
+            </button>
+
+            <div
+              id="repoPickerPanel"
+              class="picker-panel"
+              role="dialog"
+              aria-label="Select repository scope"
+              hidden
+            >
+              <div class="picker-search-row">
+                <label for="repoFilterInput" class="visually-hidden">Filter repositories</label>
+                <input
+                  id="repoFilterInput"
+                  type="search"
+                  class="picker-filter"
+                  placeholder="Filter repositories…"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                />
+              </div>
+              <div id="repoOptionsList" class="picker-options" role="listbox" aria-label="Repositories"></div>
+            </div>
+          </div>
+          <p id="repoMeta" class="repo-meta mono" aria-live="polite">Loading repository list…</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell main-content">
+      <search>
+        <form id="searchForm" class="search-form" novalidate>
+          <div class="composer">
+            <div class="field">
+              <div class="field-head">
+                <label for="issueInput">Issue, PR, or reference</label>
+                <span class="hint mono" id="issueHint">title, #754, repo#754, or GitHub URL</span>
+              </div>
+              <textarea
+                id="issueInput"
+                name="issue"
+                rows="4"
+                maxlength="300"
+                spellcheck="true"
+                aria-describedby="issueHint issueError"
+                placeholder="e.g. Assessment log rejects two results from different executors, or #754"
+              ></textarea>
+              <p id="issueError" class="field-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="descInput">Description or error context</label>
+                <span class="hint" id="descHint">optional (max 4,000 chars)</span>
+              </div>
+              <textarea
+                id="descInput"
+                name="description"
+                rows="4"
+                maxlength="4000"
+                spellcheck="true"
+                aria-describedby="descHint descError"
+                placeholder="e.g. Evidence retention accepts conflicting effective dates, or OpenAPI projection omits a CUE constraint (cue vet, #EvaluationLog, parameter-values)."
+              ></textarea>
+              <p id="descError" class="field-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="filters-row">
+            <fieldset class="filter-group">
+              <legend>Type</legend>
+              <div class="segmented" role="radiogroup" aria-label="Item type">
+                <label class="seg-option">
+                  <input type="radio" name="typeFilter" value="all" checked />
+                  <span>Issues &amp; PRs</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="typeFilter" value="issues" />
+                  <span>Issues</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="typeFilter" value="prs" />
+                  <span>PRs</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="filter-group">
+              <legend>State</legend>
+              <div class="segmented" role="radiogroup" aria-label="Item state">
+                <label class="seg-option">
+                  <input type="radio" name="stateFilter" value="all" checked />
+                  <span>All</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="stateFilter" value="open" />
+                  <span>Open</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="stateFilter" value="closed" />
+                  <span>Closed</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <p id="archivedScopeNotice" class="scope-notice" hidden>
+              All-organization search may include archived repositories.
+            </p>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-actions">
+              <button id="checkBtn" class="btn btn-primary" type="submit">
+                Check <kbd id="shortcutHint" class="kbd mono">Ctrl+↵</kbd>
+              </button>
+              <button id="clearBtn" class="btn btn-ghost" type="button">Clear</button>
+            </div>
+            <p id="status" class="status" role="status" aria-live="polite">
+              Enter a title, description, #number, or GitHub URL to search.
+            </p>
+          </div>
+        </form>
+      </search>
+
+      <section id="resultsSection" class="results-section" aria-label="Search results" hidden>
+        <div class="results-header">
+          <div>
+            <h2 id="resultsHeading" class="results-heading"></h2>
+            <p id="resultsSubheading" class="results-subheading"></p>
+          </div>
+          <p class="boundary-note">
+            This tool searches GitHub and ranks textual similarity. It can miss duplicates and cannot decide whether a change is appropriate.
+          </p>
+        </div>
+
+        <ul id="resultsList" class="results-list"></ul>
+
+        <div id="showMoreWrap" class="show-more-wrap" hidden>
+          <button id="showMoreBtn" class="btn btn-ghost" type="button">Show more results</button>
+        </div>
+
+        <details id="searchDetails" class="details-panel">
+          <summary>Search details</summary>
+          <div id="searchDetailsBody" class="details-body"></div>
+        </details>
+      </section>
+
+      <details class="details-panel settings-panel" id="tokenPanel">
+        <summary>GitHub token (optional)</summary>
+        <div class="details-body">
+          <p class="settings-copy">
+            Anonymous GitHub searches work out of the box, subject to GitHub’s public API rate limits.
+            To raise your personal rate limit, you can provide a fine-grained token with public read-only access (no write permissions).
+            Your token is kept in memory only for this tab session, never persisted to browser storage, and sent directly from your browser to
+            <code class="mono">api.github.com</code>.
+          </p>
+          <div class="token-row">
+            <label for="tokenInput" class="visually-hidden">GitHub personal access token</label>
+            <input
+              id="tokenInput"
+              type="password"
+              class="token-input mono"
+              placeholder="github_pat_…"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+            />
+            <button id="tokenApplyBtn" class="btn btn-ghost" type="button">Use token</button>
+            <button id="tokenForgetBtn" class="btn btn-ghost" type="button">Forget token</button>
+          </div>
+          <p id="tokenStatus" class="token-status" aria-live="polite">Anonymous mode (no token in memory).</p>
+        </div>
+      </details>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <p>
+          Independent community tool by Harsh Popat. Not an official Gemara service.
+          <a
+            href="https://github.com/gemaraproj"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            gemaraproj on GitHub
+          </a>
+          ·
+          <a
+            href="https://github.com/HarshPopat23/issue-tracker-gemara"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Source repository
+          </a>
+        </p>
+        <p class="footer-note">Read-only browser search via the public GitHub REST API.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,158 @@
+{
+  "organization": "gemaraproj",
+  "default_repository": "gemaraproj/gemara",
+  "generated_at": "2026-12-14T16:59:48.417Z",
+  "count": 15,
+  "repositories": [
+    {
+      "full_name": "gemaraproj/gemara",
+      "name": "gemara",
+      "description": "Minimizing rework for governance activities.",
+      "archived": false,
+      "has_issues": true,
+      "open_issues_count": 131,
+      "stargazers_count": 84,
+      "pushed_at": "2026-12-13T11:42:05Z"
+    },
+    {
+      "full_name": "gemaraproj/gemara-mcp",
+      "name": "gemara-mcp",
+      "description": "Gemara MCP Server",
+      "archived": false,
+      "has_issues": true,
+      "open_issues_count": 7,
+      "stargazers_count": 9,
+      "pushed_at": "2026-12-12T05:58:10Z"
+    },
+    {
+      "full_name": "gemaraproj/go-gemara",
+      "name": "go-gemara",
+      "description": "Go SDK for parsing Gemara documents.",
+      "archived": false,
+      "has_issues": true,
+      "open_issues_count": 34,
+      "stargazers_count": 7,
+      "pushed_at": "2026-12-10T11:12:56Z"
+    },
+    {
+      "full_name": "gemaraproj/awesome-gemara",
+      "name": "awesome-gemara",
+      "description": "A curated list of awesome resources, tools, and projects related to Gemara - the GRC Engineering Model for Automated Risk Assessment",
+      "archived": false,
+      "has_issues": true,
+      "open_issues_count": 2,
+      "stargazers_count": 5,
+      "pushed_at": "2026-12-11T16:25:04Z"
+    },
+    {
+      "full_name": "gemaraproj/gemara-ai",
+      "name": "gemara-ai",
+      "description": "Gemara's AI skills, OpenPackage bundles, and MCP configurations.",
+      "archived": false,
+      "has_issues": true,
+      "open_issues_count": 10,
+      "stargazers_count": 2,
+      "pushed_at": "2026-10-23T19:04:04Z"
+    },
+    {
+      "full_name": "gemaraproj/gemara-react",
+      "name": "gemara-react",
+      "description": "",
+      "archived": false,
+      "has_issues": true,
+      "open_issues_count": 10,
+      "stargazers_count": 2,
+      "pushed_at": "2026-12-10T19:05:32Z"
+    },
+    {
+      "full_name": "gemaraproj/community",
+      "name": "community",
+      "description": "",
+      "archived": false,
+      "has_issues": true,
+      "open_issues_count": 10,
+      "stargazers_count": 1,
+      "pushed_at": "2026-12-03T05:07:37Z"
+    },
+    {
+      "full_name": "gemaraproj/enhancements",
+      "name": "enhancements",
+      "description": "Enhancements tracking repo for Gemara",
+      "archived": false,
+      "has_issues": true,
+      "open_issues_count": 9,
+      "stargazers_count": 1,
+      "pushed_at": "2026-12-10T17:19:48Z"
+    },
+    {
+      "full_name": "gemaraproj/grc-store-clientkit",
+      "name": "grc-store-clientkit",
+      "description": "shared library for any tools that publish assets to a gemara-compatible registry",
+      "archived": false,
+      "has_issues": true,
+      "open_issues_count": 4,
+      "stargazers_count": 1,
+      "pushed_at": "2026-11-09T19:31:01Z"
+    },
+    {
+      "full_name": "gemaraproj/grcli",
+      "name": "grcli",
+      "description": "A Gemara command-line tool",
+      "archived": false,
+      "has_issues": true,
+      "open_issues_count": 9,
+      "stargazers_count": 1,
+      "pushed_at": "2026-12-07T21:51:58Z"
+    },
+    {
+      "full_name": "gemaraproj/.github",
+      "name": ".github",
+      "description": "GitHub Configuration",
+      "archived": false,
+      "has_issues": true,
+      "open_issues_count": 1,
+      "stargazers_count": 0,
+      "pushed_at": "2026-10-26T17:39:35Z"
+    },
+    {
+      "full_name": "gemaraproj/gemara-mcp-eval-infra",
+      "name": "gemara-mcp-eval-infra",
+      "description": "Output-determinism evaluation harness for gemara-mcp",
+      "archived": false,
+      "has_issues": true,
+      "open_issues_count": 1,
+      "stargazers_count": 0,
+      "pushed_at": "2026-10-16T03:55:51Z"
+    },
+    {
+      "full_name": "gemaraproj/gemara-publish-action",
+      "name": "gemara-publish-action",
+      "description": "GitHub Action for publishing Gemara artifact bundles to OCI registries ",
+      "archived": false,
+      "has_issues": true,
+      "open_issues_count": 4,
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-11T06:09:09Z"
+    },
+    {
+      "full_name": "gemaraproj/gemara-python",
+      "name": "gemara-python",
+      "description": "",
+      "archived": false,
+      "has_issues": true,
+      "open_issues_count": 7,
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-14T04:36:26Z"
+    },
+    {
+      "full_name": "gemaraproj/website",
+      "name": "website",
+      "description": "Source for gemara.openssf.org",
+      "archived": false,
+      "has_issues": true,
+      "open_issues_count": 43,
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-12T18:24:17Z"
+    }
+  ]
+}

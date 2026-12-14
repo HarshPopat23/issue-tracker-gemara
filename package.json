@@ -1,0 +1,18 @@
+{
+  "name": "issue-tracker-gemara",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent community tool to search related issues and pull requests across gemaraproj before opening a new one.",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "update-repos": "node scripts/update-repositories.mjs",
+    "test:unit": "node --test tests/unit.test.mjs",
+    "test:e2e": "node tests/run-e2e.mjs",
+    "test": "node --test tests/unit.test.mjs && node tests/run-e2e.mjs",
+    "check": "node --check src/app.js && node --check src/github.js && node --check src/search.js && node --check src/storage.js && node --check scripts/update-repositories.mjs && node --check scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.52.0"
+  }
+}
